@@ -193,18 +193,22 @@ plot_venn = function(data,
 
   # if label != "none" & show_intersect == FALSE
   if (label_geom == "label"){
-    p_label = p_nonlabel + geom_label(
-      aes(label = .data[[label]]),
+    label.params = list(
+      mapping = aes(label = .data[[label]]),
       data = region_label,
       alpha = label_alpha,
       family = label_font,
       color = label_color,
       size = label_size,
       lineheight = 0.85,
-      label.size = NA,
-      linewidth = 0,
       fill = "white"
     )
+    if ("linewidth" %in% ggplot2::GeomLabel$aesthetics()){
+      label.params$linewidth = 0
+    } else {
+      label.params$label.size = NA
+    }
+    p_label = p_nonlabel + do.call("geom_label", label.params)
     return(p_label)
   }
 
